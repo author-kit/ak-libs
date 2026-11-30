@@ -1,5 +1,3 @@
-import { loadPage } from '../../scripts/scripts.js';
-
 const importMap = {
   imports: {
     'da-lit': 'https://da.live/deps/lit/dist/index.js',
@@ -16,6 +14,9 @@ function addImportmap() {
 
 async function loadMoudle(origin, payload) {
   const { default: loadQuickEdit } = await import(`${origin}/nx/public/plugins/quick-edit/quick-edit.js`);
+  // the page's own scripts.js (a child's or this site's): already loaded, so it doesn't run again
+  const { src } = document.head.querySelector('script[src$="/scripts/scripts.js"]');
+  const { loadPage } = await import(src);
   loadQuickEdit(payload, loadPage);
 }
 
