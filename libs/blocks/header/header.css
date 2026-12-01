@@ -318,6 +318,17 @@ header {
         gap: var(--spacing-l);
       }
 
+      .main-nav-item:has(> .menu) {
+        position: relative;
+      }
+
+      .menu {
+        left: calc(0px - var(--spacing-l));
+        right: initial;
+        min-width: 220px;
+        padding: var(--spacing-l);
+      }
+
       .main-nav-item {
         border-bottom: initial;
 

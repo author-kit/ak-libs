@@ -11,9 +11,9 @@ const FOOTER_PATH = `${libsBase}/fragments/nav/footer`;
  * @param {Element} el The footer element
  */
 export default async function init(el) {
-  const footerMeta = getMetadata('footer');
+  const footerMeta = getMetadata('footer-source');
   const path = footerMeta || FOOTER_PATH;
-  const url = new URL(path);
+  const url = new URL(path, window.location);
   const localizedPath = localizeUrl({ config, url });
   const finishedPath = localizedPath ?? path;
   const fragment = await loadFragment(finishedPath);
@@ -32,7 +32,7 @@ export default async function init(el) {
   copyright.classList.add('section-copyright');
 
   const legal = sections.pop();
-  legal.classList.add('section-legal');
+  legal?.classList.add('section-legal');
 
   el.append(fragment);
 }

@@ -113,9 +113,14 @@ async function decorateAction(header, pattern) {
   if (pattern === '/tools/widgets/toggle') decorateNavToggle(btn);
 }
 
-function decorateMenu() {
-  // TODO: finish single menu support
-  return null;
+function decorateMenu(li) {
+  const list = li.querySelector(':scope > ul');
+  if (!list) return null;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'menu';
+  wrapper.append(list);
+  li.append(wrapper);
+  return wrapper;
 }
 
 function decorateMegaMenu(li) {
@@ -133,7 +138,7 @@ function decorateNavItem(li) {
   const link = li.querySelector(':scope > p > a');
   if (link) link.classList.add('main-nav-link');
   const menu = decorateMegaMenu(li) || decorateMenu(li);
-  if (!(menu || link)) return;
+  if (!menu || !link) return;
   link.addEventListener('click', (e) => {
     e.preventDefault();
     toggleMenu(li);
@@ -187,9 +192,9 @@ async function decorateHeader(fragment) {
  * @param {Element} el The header element
  */
 export default async function init(el) {
-  const headerMeta = getMetadata('header');
+  const headerMeta = getMetadata('header-source');
   const path = headerMeta || HEADER_PATH;
-  const url = new URL(path);
+  const url = new URL(path, window.location);
   const localizedPath = localizeUrl({ config, url });
   const finishedPath = localizedPath ?? path;
   const fragment = await loadFragment(finishedPath);
